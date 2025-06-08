@@ -24,6 +24,8 @@ PKG_CPE_ID:=cpe:/a:rrdtool_project:rrdtool
 PKG_FIXUP:=autoreconf
 PKG_CHECK_FORMAT_SECURITY:=0
 
+TARGET_CFLAGS += $(FPIC) -std=gnu17
+
 include $(INCLUDE_DIR)/package.mk
 
 define Package/rrdtool1/Default
