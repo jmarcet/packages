@@ -1,14 +1,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=buildx
-PKG_VERSION:=0.35.0
+PKG_VERSION:=0.39.1
 PKG_RELEASE:=1
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
 
 PKG_SOURCE:=$(PKG_NAME)-v$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/docker/buildx/tar.gz/v${PKG_VERSION}?
-PKG_HASH:=skip
+PKG_HASH:=ccb549da4ec19317a04e68c9a3603553503743b8deee0e0613e0cb06c87ed6bc
 
 PKG_MAINTAINER:=Javier Marcet <javier@marcet.info>
 
