@@ -300,7 +300,7 @@ define Download/nginx-mod-naxsi
   SOURCE_DATE:=2025-01-05
   SOURCE_VERSION:=b61ba37b3666b386c7a6d83fbcdf6ca3377395a1
   URL:=https://github.com/wargio/naxsi.git
-  MIRROR_HASH:=2b8bf06f8e4cee95e287158c193c4930deab097bf1491c03a95dd8b0c2682d4c
+  MIRROR_HASH:=c2f60a0f21a43aabfe4fda8665e2ef23bccc9dd73b202fad64e4212584982995
   PROTO:=git
 endef
 
