@@ -2796,7 +2796,7 @@ Co-authored-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
  #else
  #error "Missing instruction emitter for target CPU"
  #endif
-@@ -1719,6 +1721,8 @@ static void asm_loop(ASMState *as)
+@@ -1720,6 +1722,8 @@ static void asm_loop(ASMState *as)
  #include "lj_asm_mips.h"
  #elif LJ_TARGET_S390X
  #include "lj_asm_s390x.h"
