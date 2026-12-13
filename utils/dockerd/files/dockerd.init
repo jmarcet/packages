@@ -43,9 +43,12 @@ find_network_device() {
 boot() {
 	uciadd
 	test -e /opt/docker/.update && return
-	while test -z "$(ifstatus wan | grep '.up.: true')"; do
-		logger -t dockerd "Waiting for wan..."
+	. /lib/functions/network.sh
+	local n=0
+	while ! network_is_up wan && [ $n -lt 120 ]; do
+		[ $((n % 10)) -eq 0 ] && logger -t dockerd "Waiting for wan..."
 		sleep 1
+		n=$((n + 1))
 	done
 	test -f /etc/rc.dockerd && sh /etc/rc.dockerd &
 	while ! /etc/init.d/dnsmasq running; do sleep 1; done
