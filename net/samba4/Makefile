@@ -199,7 +199,7 @@ CONFIGURE_ARGS += \
 	--enable-fhs \
 	--hostcc="$(HOSTCC)" \
 	--with-lockdir=/var/lock \
-	--with-logfilebase=/var/log \
+	--with-logfilebase=/var/log/samba \
 	--with-piddir=/var/run \
 	--with-privatedir=/etc/samba \
 	--without-automount \
