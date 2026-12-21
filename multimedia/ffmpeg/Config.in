@@ -75,11 +75,22 @@ config FFMPEG_V4L2_REQUEST
 config FFMPEG_VAAPI
 	bool "VA-API hwaccels"
 	depends on HAVE_LIBVA
+	select FFMPEG_LIBDRM
 	default y if x86_64
 	help
 	  Hardware decoding through VA-API, with the Intel media driver,
 	  Mesa's drivers for AMD GPUs or virtio-gpu in a VirGL guest.
 	  libva comes from the video feed.
+
+config FFMPEG_LIBVPL
+	bool "Intel Quick Sync Video via libvpl"
+	depends on x86_64 && HAVE_LIBVA
+	select FFMPEG_VAAPI
+	default n
+	help
+	  The *_qsv decoders and encoders. libvpl dispatches to the GPU
+	  runtime at run time: vpl-gpu-rt for Tiger Lake and newer, which
+	  needs intel-media-driver beside it.
 
 comment "Transport layer security"
 
