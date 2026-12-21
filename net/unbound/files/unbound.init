@@ -12,6 +12,12 @@ PROG=/usr/sbin/unbound
 ##############################################################################
 
 boot() {
+  if [ "$( uci_get unbound.@unbound[0].boot_start )" = "1" ] ; then
+    # Start now; IFUP of the iface_trig interfaces reloads with their state
+    start "$@"
+    return
+  fi
+
   UB_BOOT=1
   start "$@"
 }
