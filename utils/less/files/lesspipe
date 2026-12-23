@@ -1,0 +1,14 @@
+#!/bin/sh
+# Input preprocessor for less, set as LESSOPEN="|/usr/bin/lesspipe %s":
+# a compressed file shows decompressed, a tar archive as its listing.
+# For anything else it prints nothing, and less shows the file as it is.
+
+case "$1" in
+	*.tar|*.tar.gz|*.tgz|*.tar.bz2|*.tbz|*.tbz2|*.tar.xz|*.txz|*.tar.zst|*.tar.zstd|*.tzst)
+		tar -tvf "$1" ;;
+	*.gz|*.Z)	gzip -dc -- "$1" ;;
+	*.bz2)		bzip2 -dc -- "$1" ;;
+	*.xz|*.lzma)	xz -dc -- "$1" ;;
+	*.zst|*.zstd)	zstd -dcq -- "$1" ;;
+	*.lzo)		lzop -dc -- "$1" ;;
+esac 2>/dev/null

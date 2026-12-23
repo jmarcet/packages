@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=less
 PKG_VERSION:=710
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:= @GNU/less \
@@ -37,12 +37,18 @@ define Package/less
 endef
 
 define Package/less/description
-  Full version of GNU less utility
+  Full version of GNU less utility, with lesspipe as its input
+  preprocessor: compressed files (gzip, bzip2, xz, lzma, zstd, lzo) show
+  decompressed, and tar archives as their listing.
 endef
 
 define Package/less/install
 	$(INSTALL_DIR) $(1)/usr/libexec
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/less $(1)/usr/libexec/less-gnu
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_BIN) ./files/lesspipe $(1)/usr/bin/
+	$(INSTALL_DIR) $(1)/etc/profile.d
+	$(INSTALL_DATA) ./files/lesspipe.sh $(1)/etc/profile.d/
 endef
 
 $(eval $(call BuildPackage,less))
